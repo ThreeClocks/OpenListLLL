@@ -94,6 +94,12 @@ func (d *WebDav) Remove(ctx context.Context, obj model.Obj) error {
 }
 
 func (d *WebDav) Put(ctx context.Context, dstDir model.Obj, s model.FileStreamer, up driver.UpdateProgress) error {
+	// Check if we should use chunked upload for Nextcloud
+	if d.shouldUseChunkedUpload(s.GetSize()) {
+		return d.putChunked(ctx, dstDir, s, up)
+	}
+
+	// Standard upload
 	callback := func(r *http.Request) {
 		r.Header.Set("Content-Type", s.GetMimetype())
 		r.ContentLength = s.GetSize()

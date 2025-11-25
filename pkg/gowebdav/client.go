@@ -90,6 +90,16 @@ func (c *Client) SetJar(jar http.CookieJar) {
 	c.c.Jar = jar
 }
 
+// GetHTTPClient returns the underlying HTTP client
+func (c *Client) GetHTTPClient() *http.Client {
+	return c.c
+}
+
+// GetRootURL returns the root URL of the WebDAV server
+func (c *Client) GetRootURL() string {
+	return c.root
+}
+
 // Connect connects to our dav server
 func (c *Client) Connect() error {
 	rs, err := c.options("/")
