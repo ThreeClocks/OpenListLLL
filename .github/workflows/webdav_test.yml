@@ -19,10 +19,15 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 jobs:
   test:
     name: WebDAV Unit Tests
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -51,6 +56,8 @@ jobs:
   integration-test:
     name: WebDAV Integration Tests
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     services:
       nextcloud:
         image: nextcloud:latest
